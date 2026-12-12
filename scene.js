@@ -252,6 +252,59 @@ function init() {
   ytImg.onload = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => drawYT(ytImg));
   ytImg.src = 'img/ytmujik-icon.webp';
 
+  // Dot Standby: a live dot-matrix clock drawn on a canvas, redrawn each minute
+  const DOTF = window.DOT_FONT;
+  const dotCanvas = document.createElement('canvas');
+  dotCanvas.width = 1280; dotCanvas.height = 800;
+  const dotTex = new THREE.CanvasTexture(dotCanvas);
+  dotTex.colorSpace = THREE.SRGBColorSpace;
+  let dotShown = '';
+  const drawDot = () => {
+    const d = new Date();
+    const str = String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0');
+    if (str === dotShown) return;
+    dotShown = str;
+    const g = dotCanvas.getContext('2d');
+    g.fillStyle = '#FFF3DF'; g.fillRect(0, 0, 1280, 800);
+    g.fillStyle = '#FF2E3B'; g.beginPath(); g.roundRect(120, 96, 1060, 520, 80); g.fill();
+    g.fillStyle = '#120E17'; g.beginPath(); g.roundRect(96, 72, 1060, 520, 80); g.fill();
+    g.fillStyle = '#0B090E'; g.beginPath(); g.roundRect(126, 102, 1000, 460, 60); g.fill();
+    const R = 13, S = 36, gw = 5 * S, gap = 54;
+    const total = 4 * gw + 3 * gap + 30;
+    let x0 = 626 - total / 2;
+    const y0 = 160;
+    for (let k = 0; k < 4; k++) {
+      if (k === 2) {
+        g.fillStyle = '#FF2E3B';
+        g.beginPath(); g.arc(x0 - gap / 2 + 15, y0 + 2 * S, R, 0, 7); g.fill();
+        g.beginPath(); g.arc(x0 - gap / 2 + 15, y0 + 4 * S, R, 0, 7); g.fill();
+        x0 += 30;
+      }
+      const rows = DOTF ? DOTF[str[k]] : ['11111', '10001', '10001', '10001', '10001', '10001', '11111'];
+      for (let r = 0; r < 7; r++) for (let c = 0; c < 5; c++) {
+        const on = rows[r][c] === '1';
+        g.fillStyle = on ? '#FF2E3B' : 'rgba(255,243,223,0.09)';
+        g.beginPath(); g.arc(x0 + c * S + S / 2, y0 + r * S + S / 2, on ? R : R * 0.55, 0, 7); g.fill();
+      }
+      x0 += gw + gap;
+    }
+    g.fillStyle = 'rgba(255,243,223,0.75)';
+    g.font = '500 34px "JetBrains Mono", monospace';
+    g.textAlign = 'center';
+    g.fillText(new Intl.DateTimeFormat(undefined, { weekday: 'short', day: 'numeric', month: 'short' }).format(d), 626, 500);
+    g.textAlign = 'left';
+    const tiles = ['#2B59FF', '#FF3D7F', '#FFE14D', '#2EE6A6', '#FF6A1F', '#D8FF3D', '#FF2E3B', '#120E17'];
+    tiles.forEach((col, i) => {
+      g.fillStyle = '#120E17'; g.beginPath(); g.roundRect(150 + i * 126 + 6, 650 + 6, 104, 104, 22); g.fill();
+      g.fillStyle = col; g.beginPath(); g.roundRect(150 + i * 126, 650, 104, 104, 22); g.fill();
+      g.strokeStyle = '#120E17'; g.lineWidth = 4; g.stroke();
+    });
+    dotTex.needsUpdate = true;
+  };
+  drawDot();
+  if (document.fonts) document.fonts.ready.then(() => { dotShown = ''; drawDot(); });
+  setInterval(drawDot, 1000);
+
   const panelsData = [
     { map: tex('img/chronos-commands.webp'), ar: 1236 / 846, color: PAL.blue },
     { map: tex('img/kiljoy-dashboard.webp'), ar: 1240 / 800, color: PAL.lime },
@@ -259,6 +312,7 @@ function init() {
     { map: tex('img/satquery-live.webp'), ar: 1400 / 875, color: PAL.orange },
     { map: tex('img/techblitz-live.webp'), ar: 1400 / 875, color: PAL.red },
     { map: ytTex, ar: 1280 / 800, color: PAL.mint },
+    { map: dotTex, ar: 1280 / 800, color: PAL.red },
   ];
   const helix = new THREE.Group();
   scene.add(helix);
@@ -288,7 +342,7 @@ function init() {
   class HelixCurve extends THREE.Curve {
     constructor(rad, off) { super(); this.rad = rad; this.off = off; }
     getPoint(t, target = new THREE.Vector3()) {
-      const c = -1.5 + t * 8.5;
+      const c = -1.5 + t * 9.5;
       return target.copy(helixPoint(c, this.rad, this.off));
     }
   }
@@ -417,7 +471,7 @@ function init() {
     const max = Math.max(1, root.scrollHeight - vh);
     const A = [[0, 0], [docTop(els.dive), 0.10]];
     if (els.projs[0]) A.push([docTop(els.projs[0]) - vh * 0.35, 0.26]);
-    els.projs.forEach((p, k) => A.push([docTop(p) + p.offsetHeight / 2 - vh / 2, 0.30 + 0.07 * k]));
+    els.projs.forEach((p, k) => A.push([docTop(p) + p.offsetHeight / 2 - vh / 2, 0.30 + 0.06 * k]));
     A.push([docTop(els.lab) - vh * 0.5, 0.70]);
     A.push([docTop(els.stack) - vh * 0.5, 0.81]);
     A.push([docTop(els.closing) - vh, 0.92]);
@@ -488,7 +542,7 @@ function init() {
   const SEG = [
     { a: 0.0, b: 0.10, f: (u) => poseHero(clamp(u / 0.10)) },
     { a: 0.10, b: 0.255, f: (u) => poseTunnel(clamp((u - 0.10) / 0.155)) },
-    { a: 0.255, b: 0.70, f: (u) => poseHelix((u - 0.30) / 0.07) },
+    { a: 0.255, b: 0.70, f: (u) => poseHelix((u - 0.30) / 0.06) },
     { a: 0.70, b: 0.92, f: (u) => poseLab(clamp((u - 0.70) / 0.22)) },
     { a: 0.92, b: 1.0, f: (u) => posePenrose(clamp((u - 0.92) / 0.08)) },
   ];
