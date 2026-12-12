@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gowtham — Rust apps, AI tools & loud websites</title>
+  <meta name="description" content="Portfolio of Gowtham, a student developer building tiny native Rust apps for Windows, AI and data tools in Python, and web projects. 16 public projects.">
+  <meta name="theme-color" content="#FFF3DF">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gowtham — Rust apps, AI tools & loud websites">
+  <meta property="og:description" content="Chronos, KilJoy, SIST ERP, SatQuery AI, Tech Blitz, YT-MUJIK and more. 16 public projects.">
+  <meta property="og:image" content="img/kiljoy-dashboard.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <div class="curtain" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="progress" aria-hidden="true"><i></i></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><b class="cursor__label"></b></span></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="nav__inner wrap">
+      <a class="nav__mark" href="#top" aria-label="Gowtham, back to top">
+        <span class="nav__logo" aria-hidden="true">G</span><span class="nav__name">Gowtham</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav__links">
+          <li><a class="roll-link" href="#work"><span data-t="Work">Work</span></a></li>
+          <li><a class="roll-link" href="#lab"><span data-t="Lab">Lab</span></a></li>
+          <li><a class="roll-link" href="#stack"><span data-t="Stack">Stack</span></a></li>
+          <li><a class="roll-link" href="#contact"><span data-t="Contact">Contact</span></a></li>
+        </ul>
+      </nav>
+      <div class="nav__end">
+        <button class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animations"><span class="motion-toggle__icon" aria-hidden="true"></span></button>
+        <a class="btn btn--ink btn--sm magnetic" href="https://github.com/Tony-Stank123" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top" data-bg="#FFF3DF">
+      <div class="hero__blobs" aria-hidden="true">
+        <span class="blob blob--pink"></span>
+        <span class="blob blob--blue"></span>
+        <span class="blob blob--yellow"></span>
+        <span class="blob blob--mint"></span>
+      </div>
+      <div class="hero__inner wrap">
+        <p class="hero__kicker enter" style="--d:0">
+          <span class="dot-live" aria-hidden="true"></span>
+          Student developer at Sathyabama, Chennai
+        </p>
+        <h1 class="hero__title">
+          <span class="line"><span class="line__in" style="--d:1">I build <em class="hl hl--pink">tiny</em></span></span>
+          <span class="line"><span class="line__in" style="--d:2"><img class="hero__chip" src="img/chronos-icon.webp" width="256" height="256" alt="" aria-hidden="true">native apps,</span></span>
+          <span class="line"><span class="line__in" style="--d:3"><em class="hl hl--blue">AI tools</em> &amp;</span></span>
+          <span class="line"><span class="line__in" style="--d:4">loud websites<span class="hero__period">.</span></span></span>
+        </h1>
+        <div class="hero__foot">
+          <p class="hero__lead enter" style="--d:5">Rust on the desktop, Python for data and AI, vanilla JavaScript on the web. <strong>16&nbsp;public projects</strong> and counting.</p>
+          <div class="hero__actions enter" style="--d:6">
+            <a class="btn btn--solid btn--xl magnetic" href="#work" data-cursor="Go">See the work</a>
+            <a class="link link--big" href="https://github.com/Tony-Stank123" target="_blank" rel="noopener">Open GitHub profile ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <a class="badge" href="#work" aria-label="Scroll to selected work">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+          <text><textPath href="#circ" textLength="486" lengthAdjust="spacing">scroll down ✦ selected work ✦ scroll down ✦ selected work ✦ </textPath></text>
+        </svg>
+        <span class="badge__arrow" aria-hidden="true">↓</span>
+      </a>
+
+      <div class="floaters" aria-hidden="true">
+        <img class="floater f1" src="img/kiljoy-logo.webp" width="256" height="256" alt="">
+        <img class="floater f2" src="img/ytmujik-icon.webp" width="256" height="256" alt="">
+        <img class="floater f3" src="img/sist-mobile-logo.webp" width="256" height="256" alt="">
+        <span class="sticker s1">Rust</span>
+        <span class="sticker s2">Tauri v2</span>
+        <span class="sticker s3">Python</span>
+        <span class="sticker s4">WebGL2</span>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <section class="marquees" aria-label="Tools I use">
+      <div class="marquee marquee--pink">
+        <div class="marquee__track">
+          <span>Rust</span><i>✦</i><span>Tauri v2</span><i>✦</i><span>egui</span><i>✦</i><span>Win32 &amp; WMI</span><i>✦</i><span>Python</span><i>✦</i><span>FastAPI</span><i>✦</i><span>Playwright</span><i>✦</i><span>FAISS</span><i>✦</i>
+          <span aria-hidden="true">Rust</span><i>✦</i><span aria-hidden="true">Tauri v2</span><i>✦</i><span aria-hidden="true">egui</span><i>✦</i><span aria-hidden="true">Win32 &amp; WMI</span><i>✦</i><span aria-hidden="true">Python</span><i>✦</i><span aria-hidden="true">FastAPI</span><i>✦</i><span aria-hidden="true">Playwright</span><i>✦</i><span aria-hidden="true">FAISS</span><i>✦</i>
+        </div>
+      </div>
+      <div class="marquee marquee--yellow marquee--rev">
+        <div class="marquee__track">
+          <span>Node.js</span><i>●</i><span>Express</span><i>●</i><span>WebGL2</span><i>●</i><span>Vanilla JS</span><i>●</i><span>Android</span><i>●</i><span>Streamlit</span><i>●</i><span>PyVista</span><i>●</i><span>Leaflet</span><i>●</i>
+          <span aria-hidden="true">Node.js</span><i>●</i><span aria-hidden="true">Express</span><i>●</i><span aria-hidden="true">WebGL2</span><i>●</i><span aria-hidden="true">Vanilla JS</span><i>●</i><span aria-hidden="true">Android</span><i>●</i><span aria-hidden="true">Streamlit</span><i>●</i><span aria-hidden="true">PyVista</span><i>●</i><span aria-hidden="true">Leaflet</span><i>●</i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section class="stats" aria-labelledby="stats-h" data-bg="#FFF3DF">
+      <div class="wrap">
+        <h2 id="stats-h" class="eyebrow-h" data-reveal>Numbers from the projects</h2>
+        <ul class="stats__grid">
+          <li class="stat stat--blue" data-reveal style="--i:0">
+            <span class="stat__num"><span data-count="16">16</span></span>
+            <span class="stat__label">public repositories on GitHub</span>
+          </li>
+          <li class="stat stat--yellow" data-reveal style="--i:1">
+            <span class="stat__num"><span data-count="1.5" data-dec="1">1.5</span>&nbsp;MB</span>
+            <span class="stat__label">Chronos, the whole native launcher</span>
+          </li>
+          <li class="stat stat--pink" data-reveal style="--i:2">
+            <span class="stat__num"><span data-count="1.8" data-dec="1">1.8</span>&nbsp;M</span>
+            <span class="stat__label">files Chronos searches as you type</span>
+          </li>
+          <li class="stat stat--mint" data-reveal style="--i:3">
+            <span class="stat__num">&lt;<span data-count="700">700</span>&nbsp;ms</span>
+            <span class="stat__label">SIST ERP fetches a full student record</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section class="work" id="work" aria-labelledby="work-h" data-bg="#120E17">
+      <div class="work__head wrap">
+        <div class="bigword" aria-hidden="true"><span>Selected work ✦ Selected work ✦ Selected work ✦</span></div>
+        <h2 id="work-h" class="section-h" data-reveal>Selected work <sup>06</sup></h2>
+        <p class="section-lead" data-reveal style="--i:1">Six projects I shipped, from Windows utilities to a hackathon satellite tool.</p>
+      </div>
+
+      <div class="stack wrap">
+        <!-- 01 Chronos -->
+        <article class="card" style="--c:#2B59FF;--fg:#FFF3DF;--acc:#FFE14D;--i:0">
+          <div class="card__text">
+            <div class="card__meta"><span class="card__num">01</span><span class="pill">Rust</span><span class="pill">Windows 11</span><span class="pill">v1.2.0</span></div>
+            <h3 class="card__title">Chronos</h3>
+            <p class="card__lead">A private launcher for Windows. Find any file, search the words inside your documents, and arrange apps by typing a sentence like “open settings on the right and notepad on the left”.</p>
+            <ul class="card__facts">
+              <li><b>1.5&nbsp;MB</b> native binary</li>
+              <li><b>~1&nbsp;MB</b> RAM while waiting</li>
+              <li><b>Offline</b> and private</li>
+            </ul>
+            <div class="card__actions">
+              <a class="btn btn--acc magnetic" href="https://github.com/Tony-Stank123/chronos/releases/latest" target="_blank" rel="noopener">Download Chronos</a>
+              <a class="link" href="https://github.com/Tony-Stank123/chronos" target="_blank" rel="noopener">Read the source ↗</a>
+            </div>
+          </div>
+          <div class="card__visual" data-cursor="Chronos">
+            <figure class="shot shot--back"><img src="img/chronos-search.webp" width="1236" height="846" loading="lazy" alt="Chronos showing documents that contain a searched phrase, with a preview"></figure>
+            <figure class="shot shot--front"><img src="img/chronos-commands.webp" width="1236" height="846" loading="lazy" alt="Chronos previewing Notepad on the left half and Settings on the right half from a typed command"></figure>
+            <span class="sticker sticker--card" style="--r:-8deg">Type a sentence, get a layout</span>
+          </div>
+          <span class="card__shade" aria-hidden="true"></span>
+        </article>
+
+        <!-- 02 KilJoy -->
+        <article class="card" style="--c:#D8FF3D;--fg:#120E17;--acc:#120E17;--i:1">
+          <div class="card__text">
+            <div class="card__meta"><span class="card__num">02</span><span class="pill">Rust</span><span class="pill">HP Victus</span><span class="pill">WMI</span></div>
+            <h3 class="card__title">KilJoy</h3>
+            <p class="card__lead">A small native control center for HP Victus gaming laptops. Performance modes, fan curves you drag on a live graph, GPU power, keyboard lighting and live telemetry, in place of a heavy OEM suite.</p>
+            <ul class="card__facts">
+              <li><b>~5&nbsp;MB</b> single executable</li>
+              <li><b>No</b> installer, no telemetry</li>
+              <li><b>OMEN key</b> opens KilJoy</li>
+            </ul>
+            <div class="card__actions">
+              <a class="btn btn--acc magnetic" href="https://github.com/Tony-Stank123/KilJoy" target="_blank" rel="noopener">View KilJoy on GitHub</a>
+              <a class="link" href="https://github.com/Tony-Stank123/KILLJOY" target="_blank" rel="noopener">See the first version ↗</a>
+            </div>
+          </div>
+          <div class="card__visual" data-cursor="KilJoy">
+            <figure class="shot shot--back"><img src="img/kiljoy-fans.webp" width="1240" height="800" loading="lazy" alt="KilJoy fan curve editor with draggable points"></figure>
+            <figure class="shot shot--front"><img src="img/kiljoy-dashboard.webp" width="1240" height="800" loading="lazy" alt="KilJoy dashboard with CPU and GPU temperature gauges and performance modes"></figure>
+            <span class="sticker sticker--card" style="--r:6deg;--sb:#FF3D7F">Fans handed back to the BIOS on exit</span>
+          </div>
+          <span class="card__shade" aria-hidden="true"></span>
+        </article>
+
+        <!-- 03 SIST ERP -->
+        <article class="card" style="--c:#FF3D7F;--fg:#120E17;--acc:#120E17;--i:2">
+          <div class="card__text">
+            <div class="card__meta"><span class="card__num">03</span><span class="pill">Node.js</span><span class="pill">WebGL2</span><span class="pill">★&nbsp;10</span></div>
+            <h3 class="card__title">SIST ERP</h3>
+            <p class="card__lead">A faster student portal for Sathyabama. A reverse-engineered REST proxy pulls profile, attendance, exam marks and timetable in parallel; a vanilla JS client shows how many classes you can still miss.</p>
+            <ul class="card__facts">
+              <li><b>&lt;700&nbsp;ms</b> full record</li>
+              <li><b>80%</b> attendance calculator</li>
+              <li><b>Android</b> companion app</li>
+            </ul>
+            <div class="card__actions">
+              <a class="btn btn--acc magnetic" href="https://github.com/Tony-Stank123/SIST-ERP" target="_blank" rel="noopener">View SIST ERP on GitHub</a>
+              <a class="link" href="https://github.com/Tony-Stank123/SIST-ERP-MOBILE" target="_blank" rel="noopener">Get the Android app ↗</a>
+            </div>
+            <p class="card__note">The public site was retired in late 2026. Screenshots use the built-in demo mode with sample data.</p>
+          </div>
+          <div class="card__visual" data-cursor="SIST ERP">
+            <figure class="shot shot--back"><img src="img/sist-login.webp" width="1400" height="875" loading="lazy" alt="SIST ERP login page over animated light-line shader background"></figure>
+            <figure class="shot shot--front"><img src="img/sist-attendance.webp" width="1400" height="875" loading="lazy" alt="SIST ERP attendance tracker showing 84.2% overall attendance and a monthly calendar"></figure>
+            <span class="sticker sticker--card" style="--r:-5deg;--sb:#FFE14D">10 stars on GitHub</span>
+          </div>
+          <span class="card__shade" aria-hidden="true"></span>
+        </article>
+
+        <!-- 04 SatQuery -->
+        <article class="card" style="--c:#FF6A1F;--fg:#120E17;--acc:#120E17;--i:3">
+          <div class="card__text">
+            <div class="card__meta"><span class="card__num">04</span><span class="pill">Python</span><span class="pill">FastAPI</span><span class="pill">SIH 167</span></div>
+            <h3 class="card__title">SatQuery AI</h3>
+            <p class="card__lead">Radar and optical satellite fusion with a chat assistant. Draw a box on the map, pull Sentinel-1 and Sentinel-2 passes, and ask about terrain, water and flood risk. Built for Smart India Hackathon problem 167.</p>
+            <ul class="card__facts">
+              <li><b>Sentinel-1</b> + <b>Sentinel-2</b></li>
+              <li><b>ISRO Bhuvan</b> GeoJSON export</li>
+              <li><b>Local GPU</b> RAG assistant</li>
+            </ul>
+            <div class="card__actions">
+              <a class="btn btn--acc magnetic" href="https://satquery-snowy.vercel.app" target="_blank" rel="noopener">Open SatQuery live</a>
+              <a class="link" href="https://github.com/Tony-Stank123/satquery" target="_blank" rel="noopener">Read the source ↗</a>
+            </div>
+          </div>
+          <div class="card__visual card__visual--single" data-cursor="SatQuery">
+            <figure class="shot shot--front"><img src="img/satquery-live.webp" width="1400" height="875" loading="lazy" alt="SatQuery dashboard with a Leaflet map around Hyderabad and a geospatial chat assistant"></figure>
+            <span class="radar" aria-hidden="true"><i></i></span>
+            <span class="sticker sticker--card" style="--r:7deg;--sb:#2EE6A6">Sees through clouds</span>
+          </div>
+          <span class="card__shade" aria-hidden="true"></span>
+        </article>
+
+        <!-- 05 Tech Blitz -->
+        <article class="card card--dark" style="--c:#1C1622;--fg:#FFF3DF;--acc:#FF2E3B;--i:4">
+          <div class="card__text">
+            <div class="card__meta"><span class="card__num">05</span><span class="pill">HTML</span><span class="pill">Vanilla JS</span><span class="pill">Event</span></div>
+            <h3 class="card__title">Tech Blitz</h3>
+            <p class="card__lead">The Jane Protocol: a solo, timed investigation event. Players work through four detectives’ cases, two puzzles each, then name the killer. The whole app is one self-contained HTML file.</p>
+            <ul class="card__facts">
+              <li><b>8</b> puzzles</li>
+              <li><b>0</b> frameworks</li>
+              <li><b>Playwright</b> + axe QA</li>
+            </ul>
+            <div class="card__actions">
+              <a class="btn btn--acc magnetic" href="https://tech-blitz.vercel.app" target="_blank" rel="noopener">Open Tech Blitz live</a>
+              <a class="link" href="https://github.com/Tony-Stank123/Techblitz" target="_blank" rel="noopener">Read the source ↗</a>
+            </div>
+          </div>
+          <div class="card__visual card__visual--single" data-cursor="Tech Blitz">
+            <figure class="shot shot--front"><img src="img/techblitz-live.webp" width="1400" height="875" loading="lazy" alt="Tech Blitz terminal authorization screen asking for a register number"></figure>
+            <span class="tape" aria-hidden="true">Case file ✦ Frostpeak Lodge ✦ Case file ✦ Frostpeak Lodge ✦</span>
+            <span class="sticker sticker--card" style="--r:-6deg;--sb:#FF2E3B">Who did it?</span>
+          </div>
+          <span class="card__shade" aria-hidden="true"></span>
+        </article>
+
+        <!-- 06 YT-MUJIK -->
+        <article class="card" style="--c:#2EE6A6;--fg:#120E17;--acc:#120E17;--i:5">
+          <div class="card__text">
+            <div class="card__meta"><span class="card__num">06</span><span class="pill">Rust</span><span class="pill">Tauri v2</span><span class="pill">WebView2</span></div>
+            <h3 class="card__title">YT-MUJIK</h3>
+            <p class="card__lead">A YouTube Music desktop client in Rust and Tauri. It blocks trackers, skips ads, auto-answers “still listening?”, keeps playing from the tray, and ships three dark themes.</p>
+            <ul class="card__facts">
+              <li><b>50–80&nbsp;MB</b> RAM</li>
+              <li><b>&lt;0.5&nbsp;s</b> start-up</li>
+              <li><b>3</b> dark themes</li>
+            </ul>
+            <div class="card__actions">
+              <a class="btn btn--acc magnetic" href="https://github.com/Tony-Stank123/YT-MUJIK" target="_blank" rel="noopener">View YT-MUJIK on GitHub</a>
+            </div>
+          </div>
+          <div class="card__visual card__visual--player" data-cursor="Play">
+            <div class="player">
+              <img class="player__art" src="img/ytmujik-icon.webp" width="256" height="256" alt="YT-MUJIK app icon">
+              <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="player__bar" aria-hidden="true"><i></i></div>
+              <div class="player__row" aria-hidden="true"><span>Ad-free</span><span>Tray playback</span><span>AMOLED black</span></div>
+            </div>
+            <span class="vinyl" aria-hidden="true"></span>
+            <span class="sticker sticker--card" style="--r:5deg;--sb:#FFE14D">~10× lighter than Electron wrappers</span>
+          </div>
+          <span class="card__shade" aria-hidden="true"></span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ LAB ============ -->
+    <section class="lab" id="lab" aria-labelledby="lab-h" data-bg="#FFE14D">
+      <div class="wrap">
+        <div class="lab__head">
+          <h2 id="lab-h" class="section-h" data-reveal>The lab <sup>10</sup></h2>
+          <p class="section-lead" data-reveal style="--i:1">Everything else on my GitHub: finance agents, scrapers, 3D terrain, early versions and works in progress.</p>
+        </div>
+        <ul class="bento">
+          <li class="tile tile--w6" data-reveal style="--i:0;--tc:#2B59FF;--tf:#FFF3DF">
+            <a class="tile__link" href="https://github.com/Tony-Stank123/HACKVERSE" target="_blank" rel="noopener" data-cursor="Open">
+              <span class="tile__lang"><i style="--l:#3572A5"></i>Python · Streamlit · Pydantic</span>
+              <h3 class="tile__name">HACKVERSE</h3>
+              <p class="tile__desc">A multi-agent financial intelligence system for NSE stocks. Technical, regulatory-RAG and sentiment agents feed a meta-agent that resolves conflicts and fits a risk profile.</p>
+              <span class="tile__arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="tile tile--w6" data-reveal style="--i:1;--tc:#FF3D7F;--tf:#120E17">
+            <a class="tile__link" href="https://github.com/Tony-Stank123/WEB-SCRAPAAHH" target="_blank" rel="noopener" data-cursor="Open">
+              <span class="tile__lang"><i style="--l:#3572A5"></i>Python · pdfplumber</span>
+              <h3 class="tile__name">WEB-SCRAPAAHH</h3>
+              <p class="tile__desc">A data pipeline for Indian listed companies. Prices, SEBI filings, FII and DII flows and earnings-call transcripts, written into agent-ready folders with SHA-256 manifests.</p>
+              <span class="tile__arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="tile tile--w4" data-reveal style="--i:2;--tc:#FF6A1F;--tf:#120E17">
+            <a class="tile__link" href="https://github.com/Tony-Stank123/Depth_wizard_main_main" target="_blank" rel="noopener" data-cursor="Open">
+              <span class="tile__lang"><i style="--l:#3572A5"></i>Python · PyVista</span>
+              <h3 class="tile__name">Depth Wizard</h3>
+              <p class="tile__desc">Fuses GeoTIFF elevation with Depth Anything V2 depth maps into 3D terrain you fly through with WASD.</p>
+              <span class="tile__arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="tile tile--w4" data-reveal style="--i:3;--tc:#120E17;--tf:#FFF3DF">
+            <a class="tile__link" href="https://github.com/Tony-Stank123/Depth_wizard_2" target="_blank" rel="noopener" data-cursor="Open">
+              <span class="tile__lang"><i style="--l:#3572A5"></i>Python · HTML · JS</span>
+              <h3 class="tile__name">Depth Wizard 2</h3>
+              <p class="tile__desc">The second take on Depth Wizard, built around Depth Anything V2 with a web front end.</p>
+              <span class="tile__arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="tile tile--w4" data-reveal style="--i:4;--tc:#2EE6A6;--tf:#120E17">
+            <a class="tile__link" href="https://github.com/Tony-Stank123/SIST-ERP-MOBILE" target="_blank" rel="noopener" data-cursor="Open">
+              <span class="tile__lang"><i style="--l:#b07219"></i>Java · JavaScript</span>
+              <h3 class="tile__name">SIST ERP Mobile</h3>
+              <p class="tile__desc">Offline-first Android app for the SIST portal. Paints the dashboard from an encrypted cache in under 50&nbsp;ms, then syncs quietly.</p>
+              <span class="tile__arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="tile tile--w4" data-reveal style="--i:5;--tc:#FF2E3B;--tf:#FFF3DF">
+            <a class="tile__link" href="https://github.com/Tony-Stank123/KILLJOY" target="_blank" rel="noopener" data-cursor="Open">
+              <span class="tile__lang"><i style="--l:#dea584"></i>Rust</span>
+              <h3 class="tile__name">KILLJOY</h3>
+              <p class="tile__desc">The first KilJoy, with a cyberpunk terminal look. Starts in under 50&nbsp;ms and uses under 35&nbsp;MB of RAM.</p>
+              <span class="tile__arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="tile tile--w4 tile--split" data-reveal style="--i:6;--tc:#2B59FF;--tf:#FFF3DF">
+            <div class="tile__link">
+              <span class="tile__lang"><i style="--l:#e34c26"></i>HTML · JS · PL/pgSQL</span>
+              <h3 class="tile__name">Tech Blitz v1 &amp; v2</h3>
+              <p class="tile__desc">Earlier builds of the Tech Blitz event, kept as their own repositories.</p>
+              <span class="tile__pair">
+                <a class="chip-link" href="https://github.com/Tony-Stank123/v1" target="_blank" rel="noopener">v1 ↗</a>
+                <a class="chip-link" href="https://github.com/Tony-Stank123/v2" target="_blank" rel="noopener">v2 ↗</a>
+              </span>
+            </div>
+          </li>
+          <li class="tile tile--w4" data-reveal style="--i:7;--tc:#D8FF3D;--tf:#120E17">
+            <a class="tile__link" href="https://github.com/Tony-Stank123/SIH26" target="_blank" rel="noopener" data-cursor="Open">
+              <span class="tile__lang"><i style="--l:#3572A5"></i>Python</span>
+              <h3 class="tile__name">SIH26</h3>
+              <p class="tile__desc">A scratchpad for Smart India Hackathon 2026 experiments.</p>
+              <span class="tile__arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="tile tile--w4 tile--wip" data-reveal style="--i:8;--tc:#FF3D7F;--tf:#120E17">
+            <a class="tile__link" href="https://github.com/Tony-Stank123/Pranshushop-website" target="_blank" rel="noopener" data-cursor="Open">
+              <span class="tile__lang"><i style="--l:#888"></i>Coming soon</span>
+              <h3 class="tile__name">PranshuShop</h3>
+              <p class="tile__desc">A gaming marketplace website. The repository is set up; code is on the way.</p>
+              <span class="tile__arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ STACK ============ -->
+    <section class="stack-sec" id="stack" aria-labelledby="stack-h" data-bg="#2B59FF">
+      <div class="wrap stack-sec__grid">
+        <div>
+          <h2 id="stack-h" class="section-h" data-reveal>What I build with</h2>
+          <p class="section-lead" data-reveal style="--i:1">Main language of each of my 16 repositories.</p>
+          <ul class="langs">
+            <li class="lang" data-reveal style="--i:1"><span class="lang__name">Python</span><span class="lang__bar"><i style="--v:.375;--b:#FFE14D"></i></span><span class="lang__n">6</span></li>
+            <li class="lang" data-reveal style="--i:2"><span class="lang__name">Rust</span><span class="lang__bar"><i style="--v:.1875;--b:#FF6A1F"></i></span><span class="lang__n">3</span></li>
+            <li class="lang" data-reveal style="--i:3"><span class="lang__name">JavaScript</span><span class="lang__bar"><i style="--v:.1875;--b:#D8FF3D"></i></span><span class="lang__n">3</span></li>
+            <li class="lang" data-reveal style="--i:4"><span class="lang__name">HTML</span><span class="lang__bar"><i style="--v:.1875;--b:#FF3D7F"></i></span><span class="lang__n">3</span></li>
+            <li class="lang" data-reveal style="--i:5"><span class="lang__name">Not pushed yet</span><span class="lang__bar"><i style="--v:.0625;--b:#2EE6A6"></i></span><span class="lang__n">1</span></li>
+          </ul>
+        </div>
+        <ul class="cloud" aria-label="Tools and libraries">
+          <li style="--c:#FFE14D;--r:-4deg">Rust</li>
+          <li style="--c:#FF3D7F;--r:3deg">Tauri v2</li>
+          <li style="--c:#2EE6A6;--r:-2deg">egui</li>
+          <li style="--c:#FF6A1F;--r:5deg">Win32 &amp; WMI</li>
+          <li style="--c:#D8FF3D;--r:-6deg">Python</li>
+          <li style="--c:#FFF3DF;--r:2deg">FastAPI</li>
+          <li style="--c:#FF3D7F;--r:-3deg">Streamlit</li>
+          <li style="--c:#FFE14D;--r:4deg">Pydantic</li>
+          <li style="--c:#2EE6A6;--r:-5deg">Playwright</li>
+          <li style="--c:#FF6A1F;--r:2deg">FAISS</li>
+          <li style="--c:#D8FF3D;--r:-2deg">PyVista</li>
+          <li style="--c:#FFF3DF;--r:6deg">Leaflet</li>
+          <li style="--c:#FFE14D;--r:-4deg">Node.js</li>
+          <li style="--c:#FF3D7F;--r:3deg">Express</li>
+          <li style="--c:#2EE6A6;--r:-3deg">WebGL2</li>
+          <li style="--c:#FF6A1F;--r:5deg">Vanilla JS</li>
+          <li style="--c:#D8FF3D;--r:-5deg">Android</li>
+          <li style="--c:#FFF3DF;--r:2deg">STAC APIs</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT / FOOTER ============ -->
+    <footer class="closing" id="contact" data-bg="#FF3D7F">
+      <div class="closing__marquee" aria-hidden="true">
+        <div class="closing__track"><span>Let’s build ✦ Let’s build ✦ Let’s build ✦ Let’s build ✦ </span><span>Let’s build ✦ Let’s build ✦ Let’s build ✦ Let’s build ✦ </span></div>
+      </div>
+      <div class="wrap closing__inner">
+        <div class="closing__art" aria-hidden="true"><span class="star star--big">✦</span><span class="star star--mid">✦</span><span class="star star--small">✦</span><span class="ring-text">16 repos · 6 shipped · Rust, Python &amp; JS</span></div>
+        <h2 class="closing__h" data-reveal>Got a fast, strange idea? Let’s make it real.</h2>
+        <div class="closing__actions" data-reveal style="--i:1">
+          <a class="btn btn--ink btn--xl magnetic" href="https://github.com/Tony-Stank123" target="_blank" rel="noopener" data-cursor="Hi">Follow me on GitHub</a>
+          <a class="link link--big" href="#top">Back to top ↑</a>
+        </div>
+        <div class="closing__base">
+          <span>© 2026 Gowtham</span>
+          <span>Screenshots come from each project’s own repository or live site.</span>
+          <span>Hand-coded, hosted on Vercel</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
