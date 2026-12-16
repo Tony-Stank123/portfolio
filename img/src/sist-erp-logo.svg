@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF4F7E"/>
+      <stop offset="1" stop-color="#E8264F"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#g)"/>
+  <!-- attendance ring: translucent track, solid 80% arc, a check in the middle -->
+  <circle cx="128" cy="128" r="62" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="22"/>
+  <circle cx="128" cy="128" r="62" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round"
+          stroke-dasharray="311.6 389.6" transform="rotate(-90 128 128)"/>
+  <path d="M104 130 l17 17 l32 -36" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
