@@ -39,6 +39,11 @@ function init() {
   const POP = [PAL.pink, PAL.yellow, PAL.blue, PAL.mint, PAL.orange, PAL.lime];
 
   let mobile = matchMedia('(max-width: 760px)').matches;
+  // "stacked" = a tall or narrow window: 3D sits above the text instead of beside it
+  let stacked = innerWidth / innerHeight < 1.15;
+  root.classList.toggle('gl-stack', stacked);
+  // the free space to the right of a project card, as fractions of the viewport (set in computeAnchors)
+  const side = { cx: 0.72, w: 0.5 };
 
   /* ---------------- renderer / scene / camera ---------------- */
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -468,6 +473,14 @@ function init() {
   const docTop = (el) => el.getBoundingClientRect().top + scrollY;
   const computeAnchors = () => {
     const vh = innerHeight;
+    const box = document.querySelector('.proj__box');
+    if (box) {
+      const r = box.getBoundingClientRect();
+      const gut = parseFloat(getComputedStyle(box.closest('.wrap')).paddingRight) || 24;
+      const left = r.right + 40, right = innerWidth - gut;
+      side.w = Math.max(0.2, (right - left) / innerWidth);
+      side.cx = (left + right) / 2 / innerWidth;
+    }
     const max = Math.max(1, root.scrollHeight - vh);
     const A = [[0, 0], [docTop(els.dive), 0.10]];
     if (els.projs[0]) A.push([docTop(els.projs[0]) - vh * 0.35, 0.26]);
@@ -502,7 +515,7 @@ function init() {
   };
   const pose = (p, q, fov = 50, ox = 0, oy = 0) => ({ p, q, fov, ox, oy });
 
-  const heroBlobHome = () => (mobile ? V(0.6, 2.3, -1) : V(3.7, 0.15, 0));
+  const heroBlobHome = () => (stacked ? V(0.6, 2.3, -1) : V(3.7, 0.15, 0));
 
   const poseHero = (s) => {
     const e = easeInOut(s);
@@ -521,10 +534,19 @@ function init() {
   const poseHelix = (c) => {
     const th = c * HX.dth;
     const z = HX.z0 + c * HX.dz;
-    const back = mobile ? 4.2 : 2.6;
+    const back = stacked ? 4.2 : 2.6;
     const p = V(-Math.cos(th) * back, -Math.sin(th) * back, z + 0.4);
     const t = V(Math.cos(th) * HX.r, Math.sin(th) * HX.r, z);
-    return pose(p, look(p, t, V(0, 0, 1)), mobile ? 80 : 50, mobile ? 0 : -0.15, mobile ? 0.2 : 0);
+    // pick the field of view so the whole framed screenshot (about 8.1 x 5.5 units) fits its slot
+    const D = HX.r + back, aspect = innerWidth / innerHeight, deg = 360 / Math.PI;
+    if (stacked) {
+      // top ~40% of the screen, ~90% of its width
+      const tn = Math.max(5.5 / (0.4 * 2 * D), 8.1 / (0.9 * 2 * D * aspect));
+      return pose(p, look(p, t, V(0, 0, 1)), Math.atan(tn) * deg, 0, 0.2);
+    }
+    // beside the card: fit the free space on the right, centred in it
+    const tn = Math.max(5.5 / (0.8 * 2 * D), 8.1 / (0.92 * side.w * 2 * D * aspect), Math.tan(25 / deg));
+    return pose(p, look(p, t, V(0, 0, 1)), Math.atan(tn) * deg, -(side.cx - 0.5), 0);
   };
   const poseLab = (s) => {
     const phi = -0.7 + s * 2.6;
@@ -588,6 +610,8 @@ function init() {
 
   const resize = () => {
     mobile = matchMedia('(max-width: 760px)').matches;
+    stacked = innerWidth / innerHeight < 1.15;
+    root.classList.toggle('gl-stack', stacked);
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, mobile ? 1.5 : 1.75));
     renderer.setSize(innerWidth, innerHeight, false);
     camera.aspect = innerWidth / innerHeight;
@@ -623,7 +647,7 @@ function init() {
     if (blobGroup.visible) {
       const home = heroBlobHome();
       blobGroup.position.copy(home.lerp(V(0, 0, -1.2), eH));
-      const sc = (mobile ? 0.72 : 1) * lerp(1, 1.9, eH);
+      const sc = (stacked ? 0.72 : 1) * lerp(1, 1.9, eH);
       blobGroup.scale.setScalar(sc);
       blob.rotation.set(time * 0.15 + mouseS.y * 0.4, time * 0.2 + mouseS.x * 0.6, 0);
       ring.rotation.z = time * 0.3;
@@ -639,7 +663,7 @@ function init() {
 
     // zone 2: rings twist and pulse. They stay hidden until the camera is inside the blob,
     // then burst open ring by ring as you fall through it.
-    const blobR = 1.7 * (mobile ? 0.72 : 1) * lerp(1, 1.9, eH);
+    const blobR = 1.7 * (stacked ? 0.72 : 1) * lerp(1, 1.9, eH);
     const inside = u < 0.16 ? blobGroup.position.z + blobR * 0.35 - camera.position.z : 99;
     tunnel.visible = inside > 0 && u < 0.32;
     if (tunnel.visible) {

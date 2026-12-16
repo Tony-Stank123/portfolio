@@ -564,3 +564,21 @@ main { position: relative; z-index: 1; }
 .proj__fallback--dot .phone { width: 82%; top: 2%; border-color: var(--cream); }
 .proj__fallback--dot .deck { width: 54%; bottom: 0; }
 @media (max-width: 760px) { .proj__fallback--dot .dotviz { min-height: 320px; } }
+
+/* =========================================================
+   V2 — LAYOUT THAT FOLLOWS THE 3D FRAMING
+   wide windows: card on the left, screenshot in the space to its right
+   tall or narrow windows (.gl-stack): screenshot on top, card below
+   ========================================================= */
+.gl:not(.gl-stack) .proj__inner { flex-direction: row; align-items: center; }
+.gl:not(.gl-stack) .proj__box { width: min(46vw, 540px); }
+@media (max-width: 1100px) {
+  .gl:not(.gl-stack) .proj__box { padding: 28px; }
+  .gl:not(.gl-stack) .proj__box .card__title { font-size: clamp(40px, 5vw, 64px); margin: 20px 0 12px; }
+}
+.gl-stack .proj { align-items: flex-end; padding-bottom: 10vh; }
+.gl-stack .proj__box { width: min(100%, 600px); }
+.gl-stack .hero { align-items: flex-start; padding-top: calc(var(--nav) + 24px); }
+.gl-stack .hero__inner { margin-top: auto; }
+/* the language bars sit on their own card so 3D shapes can't run through them */
+.gl .langs { padding: 28px; background: var(--ink); border: 3px solid var(--ink); border-radius: var(--r-lg); box-shadow: 10px 10px 0 var(--yellow); }
