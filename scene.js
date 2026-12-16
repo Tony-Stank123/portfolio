@@ -163,7 +163,7 @@ function init() {
   ring.rotation.x = 1.2;
   blobGroup.add(ring);
 
-  const iconUrls = ['img/chronos-icon.webp', 'img/kiljoy-logo.webp', 'img/ytmujik-icon.webp', 'img/sist-mobile-logo.webp'];
+  const iconUrls = ['img/chronos-icon.webp', 'img/kiljoy-logo.webp', 'img/ytmujik-icon.webp', 'img/sist-erp-logo.webp'];
   const iconCubes = iconUrls.map((url, i) => {
     const m = new THREE.Mesh(
       new THREE.BoxGeometry(0.72, 0.72, 0.72),
@@ -637,13 +637,18 @@ function init() {
       });
     }
 
-    // zone 2: rings twist and pulse
-    tunnel.visible = u > 0.04 && u < 0.32;
+    // zone 2: rings twist and pulse. They stay hidden until the camera is inside the blob,
+    // then burst open ring by ring as you fall through it.
+    const blobR = 1.7 * (mobile ? 0.72 : 1) * lerp(1, 1.9, eH);
+    const inside = u < 0.16 ? blobGroup.position.z + blobR * 0.35 - camera.position.z : 99;
+    tunnel.visible = inside > 0 && u < 0.32;
     if (tunnel.visible) {
+      const open = clamp(inside / 2.2);
       rings.forEach((r) => {
         const d = r.userData;
+        const pop = easeInOut(clamp(open * 1.6 - d.i * 0.012));
         r.rotation.z = d.base + time * 0.6 * d.dir + u * 8 * d.dir;
-        r.scale.setScalar(1 + Math.sin(time * 2.2 + d.i * 0.45) * 0.07);
+        r.scale.setScalar(Math.max(0.001, pop * (1 + Math.sin(time * 2.2 + d.i * 0.45) * 0.07)));
       });
     }
 
