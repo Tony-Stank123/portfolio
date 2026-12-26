@@ -8,8 +8,8 @@ A static site with no build step: `index.html`, `styles.css`, `main.js` and `img
 
 | Branch | What it is |
 |---|---|
-| `main` | v1, the maximalist 2D site with CSS and scroll animations. Production. |
-| `v2` | The 3D version: a WebGL scene with a scroll-driven camera. Vercel preview. |
+| `main` | v1, the maximalist 2D site with CSS and scroll animations. Vercel preview. |
+| `v2` | The 3D version: a WebGL scene with a scroll-driven camera. Production. |
 
 ## Run locally
 

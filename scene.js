@@ -168,7 +168,7 @@ function init() {
   ring.rotation.x = 1.2;
   blobGroup.add(ring);
 
-  const iconUrls = ['img/chronos-icon.webp', 'img/kiljoy-logo.webp', 'img/ytmujik-icon.webp', 'img/sist-erp-logo.webp'];
+  const iconUrls = ['img/chronos-icon.webp', 'img/kiljoy-logo.webp?v=2', 'img/ytmujik-icon.webp', 'img/sist-erp-logo.webp'];
   const iconCubes = iconUrls.map((url, i) => {
     const m = new THREE.Mesh(
       new THREE.BoxGeometry(0.72, 0.72, 0.72),
@@ -208,7 +208,7 @@ function init() {
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), c = new THREE.Color();
     for (let i = 0; i < STAR_N; i++) {
       let x = (Math.random() - 0.5) * 60, y = (Math.random() - 0.5) * 40;
-      const z = 18 - Math.random() * 250;
+      const z = 18 - Math.random() * 260;
       if (z < -5 && z > -85 && Math.abs(x) < 5 && Math.abs(y) < 5) { x += Math.sign(x || 1) * 6; y += Math.sign(y || 1) * 4; }
       e.set(Math.random() * 6, Math.random() * 6, Math.random() * 6);
       q.setFromEuler(e);
@@ -310,6 +310,13 @@ function init() {
   if (document.fonts) document.fonts.ready.then(() => { dotShown = ''; drawDot(); });
   setInterval(drawDot, 1000);
 
+  // Robot Brain Lab: a real recording, playing on its panel. Loaded only when you get close to it.
+  const labPoster = tex('img/brain-lab-flag.webp');
+  const labVideo = document.createElement('video');
+  Object.assign(labVideo, { muted: true, loop: true, playsInline: true, preload: 'none', src: 'img/brain-lab-flag.mp4' });
+  const labTex = new THREE.VideoTexture(labVideo);
+  labTex.colorSpace = THREE.SRGBColorSpace;
+
   const panelsData = [
     { map: tex('img/chronos-commands.webp'), ar: 1236 / 846, color: PAL.blue },
     { map: tex('img/kiljoy-dashboard.webp'), ar: 1240 / 800, color: PAL.lime },
@@ -318,7 +325,9 @@ function init() {
     { map: tex('img/techblitz-live.webp'), ar: 1400 / 875, color: PAL.red },
     { map: ytTex, ar: 1280 / 800, color: PAL.mint },
     { map: dotTex, ar: 1280 / 800, color: PAL.red },
+    { map: labPoster, ar: 960 / 600, color: PAL.yellow },
   ];
+  const PSTEP = 0.36 / (panelsData.length - 1);   // scroll per panel; the last arrives at u = 0.66, before the lab at 0.70
   const helix = new THREE.Group();
   scene.add(helix);
   const panels = panelsData.map((d, k) => {
@@ -339,15 +348,15 @@ function init() {
     add(W + 0.9, H + 0.9, PAL.cream, 0.3, -0.3, -0.12);
     add(W + 0.9, H + 0.9, PAL.ink, 0, 0, -0.08);
     add(W + 0.5, H + 0.5, d.color, 0, 0, -0.04);
-    add(W, H, 0, 0, 0, 0, d.map);
+    const screen = add(W, H, 0, 0, 0, 0, d.map);
     helix.add(outer);
-    return { outer, inner, k };
+    return { outer, inner, k, screen };
   });
 
   class HelixCurve extends THREE.Curve {
     constructor(rad, off) { super(); this.rad = rad; this.off = off; }
     getPoint(t, target = new THREE.Vector3()) {
-      const c = -1.5 + t * 9.5;
+      const c = -1.5 + t * (panelsData.length + 2.5);
       return target.copy(helixPoint(c, this.rad, this.off));
     }
   }
@@ -362,7 +371,7 @@ function init() {
   /* =========================================================
      ZONE 4 — a 4D tesseract, rotated by your scroll
      ========================================================= */
-  const T_CENTER = V(0, 0, -168);
+  const T_CENTER = V(0, 0, -177);
   const verts4 = [];
   for (let i = 0; i < 16; i++) verts4.push([(i & 1) ? 1 : -1, (i & 2) ? 1 : -1, (i & 4) ? 1 : -1, (i & 8) ? 1 : -1]);
   const edges4 = [];
@@ -430,7 +439,7 @@ function init() {
      Three straight bars. From one exact viewing direction the
      open end lines up with the start, so it looks closed.
      ========================================================= */
-  const P_CENTER = V(0, 0, -212);
+  const P_CENTER = V(0, 0, -221);
   const L = 4, TH = 1;
   const penMat = new THREE.ShaderMaterial({
     uniforms: { uA: { value: new THREE.Color(PAL.yellow) }, uB: { value: new THREE.Color(PAL.blue) }, uC: { value: new THREE.Color(PAL.cream) } },
@@ -484,7 +493,7 @@ function init() {
     const max = Math.max(1, root.scrollHeight - vh);
     const A = [[0, 0], [docTop(els.dive), 0.10]];
     if (els.projs[0]) A.push([docTop(els.projs[0]) - vh * 0.35, 0.26]);
-    els.projs.forEach((p, k) => A.push([docTop(p) + p.offsetHeight / 2 - vh / 2, 0.30 + 0.06 * k]));
+    els.projs.forEach((p, k) => A.push([docTop(p) + p.offsetHeight / 2 - vh / 2, 0.30 + PSTEP * k]));
     A.push([docTop(els.lab) - vh * 0.5, 0.70]);
     A.push([docTop(els.stack) - vh * 0.5, 0.81]);
     A.push([docTop(els.closing) - vh, 0.92]);
@@ -564,7 +573,7 @@ function init() {
   const SEG = [
     { a: 0.0, b: 0.10, f: (u) => poseHero(clamp(u / 0.10)) },
     { a: 0.10, b: 0.255, f: (u) => poseTunnel(clamp((u - 0.10) / 0.155)) },
-    { a: 0.255, b: 0.70, f: (u) => poseHelix((u - 0.30) / 0.06) },
+    { a: 0.255, b: 0.70, f: (u) => poseHelix((u - 0.30) / PSTEP) },
     { a: 0.70, b: 0.92, f: (u) => poseLab(clamp((u - 0.70) / 0.22)) },
     { a: 0.92, b: 1.0, f: (u) => posePenrose(clamp((u - 0.92) / 0.08)) },
   ];
@@ -628,13 +637,14 @@ function init() {
 
   const frame = (now) => {
     const dt = Math.min(0.05, (now - last) / 1000);
+    const dtReal = Math.min(0.5, Math.max(0, now - last) / 1000);   // so the camera keeps up when frames are slow
     last = now;
     const calm = root.classList.contains('calm');
     if (!calm) time += dt;
 
     // camera follows scroll with a little inertia, so the flight feels smooth
     const uT = uFromScroll(scrollY);
-    uS += (uT - uS) * (1 - Math.pow(0.0008, dt));
+    uS += (uT - uS) * (1 - Math.pow(0.0008, dtReal));
     const u = clamp(uS);
     mouseS.lerp(mouse, 1 - Math.pow(0.002, dt));
 
@@ -678,6 +688,13 @@ function init() {
 
     // zone 3: panels bob gently
     helix.visible = u > 0.2 && u < 0.76;
+    const labNear = u > 0.60 && u < 0.72 && !calm;
+    if (labNear && labVideo.paused) {
+      labVideo.play().then(() => {
+        const m = panels[panels.length - 1].screen.material;
+        if (m.map !== labTex) { m.map = labTex; m.needsUpdate = true; }   // recompile: video colours are decoded in the shader
+      }).catch(() => { /* the poster stays */ });
+    } else if (!labNear && !labVideo.paused) labVideo.pause();
     if (helix.visible) panels.forEach(({ inner, k }) => { inner.position.z = Math.sin(time * 1.1 + k) * 0.18; inner.rotation.y = Math.sin(time * 0.7 + k) * 0.05; });
 
     // zone 4: scroll spins the tesseract through the 4th dimension
