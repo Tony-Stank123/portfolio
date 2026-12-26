@@ -664,3 +664,7 @@ html:not(.js) .hl::before { transform: none; }
 }
 .card__visual--dot .sticker--dot { top: auto; right: auto; left: 2%; bottom: 6%; z-index: 4; }
 @media (max-width: 760px) { .card__visual--dot .sticker--dot { bottom: auto; top: -4%; } }
+
+/* Robot Brain Lab: a looping recording of the app */
+.shot video, .proj__fallback video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.card__title--long { font-size: clamp(48px, 5.6vw, 92px); }

@@ -205,3 +205,23 @@
     });
   }
 })();
+
+// Looping recordings: play only on screen, and stop for the pause button and for reduced motion.
+(() => {
+  const vids = document.querySelectorAll('video[data-autoplay]');
+  if (!vids.length || !('IntersectionObserver' in window)) return;
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const seen = new Set();
+  const sync = () => vids.forEach((v) => {
+    if (seen.has(v) && !reduce.matches && !root.classList.contains('calm')) v.play().catch(() => { /* the poster stays */ });
+    else v.pause();
+  });
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+    sync();
+  }, { threshold: 0.2 });
+  vids.forEach((v) => io.observe(v));
+  reduce.addEventListener('change', sync);
+  new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['class'] });
+})();
